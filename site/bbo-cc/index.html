@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Better BBO Convention Card &#183; Bridge Craftwork</title>
 <link rel="canonical" href="https://bridge-craftwork.com/bbo-cc/">
-<meta name="description" content="A browser extension for Bridge Base Online's convention cards: printing that fits, ACBL PDFs, import and export as JSON or PDF, and full-size tabs.">
+<meta name="description" content="A browser extension for Bridge Base Online's convention cards: import and export ACBL cards as PDF or JSON, see a card full size, hide the stock cards and sort the list, and print the whole card.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
 <style>
@@ -64,25 +64,31 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
 <div class="layout">
   <div>
     <h1>Better BBO Convention Card</h1>
-    <p class="lede">The things Bridge Base Online&#8217;s convention card manager is missing, added right inside it: Account, then Convention cards, in BBO&#8217;s web lobby.</p>
+    <p class="lede">Import and export your convention cards, see them full size, and keep your list tidy, right inside Bridge Base Online&#8217;s convention card manager: Account, then Convention cards, in BBO&#8217;s web lobby.</p>
 
-    <h2>On any card</h2>
-    <p class="note">Print works on every card; the rest on ACBL cards, BBO&#8217;s usual kind.</p>
+    <h2>Import and export your ACBL cards</h2>
     <ul>
-      <li><strong>Print that fits.</strong> BBO&#8217;s Print clips the right-hand column; this prints the whole card across a landscape page.</li>
-      <li><strong>ACBL PDFs.</strong> Print or download the card as the ACBL Classic or the ACBL New convention card, filled in, with its notes or the ACBL scoresheet on the back if you like, in green as BBO shows it or in black, flat or fillable. Your choices are remembered.</li>
-      <li><strong>Open in a tab.</strong> See and edit the card at full size instead of in BBO&#8217;s narrow panel.</li>
-      <li><strong>Export JSON.</strong> Save a copy of the card in a portable format.</li>
+      <li><strong>Import</strong> from a PDF or JSON file: a PDF this extension or the card editor made, any filled-in ACBL convention card or Bridgodex PDF, or the card editor&#8217;s &#8220;Export for BBO&#8221; file. A card that differs from one already on BBO is never replaced without asking, and the question says which copy is newer when it can tell. A card you don&#8217;t own becomes a private copy.</li>
+      <li><strong>Export</strong> all your ACBL cards, and the ACBL cards partners have shared with you, in one JSON file: a backup, or a way to move them. Or one card, from its page.</li>
+      <li><strong>Save PDF</strong> on every row: the card as the ACBL Classic or the ACBL New convention card, filled in, with its notes or the ACBL scoresheet on the back if you like, in green as BBO shows it or in black, flat or fillable. Your choices are remembered.</li>
+    </ul>
+
+    <h2>See the card full size</h2>
+    <ul>
+      <li><strong>View</strong> on every row opens the card in a tab of its own, to read and edit at full size instead of in BBO&#8217;s narrow panel.</li>
+    </ul>
+
+    <h2>A tidier list</h2>
+    <ul>
+      <li><strong>Hide</strong> BBO&#8217;s stock cards, and <strong>sort</strong> yours by Title or Partner. Both are remembered.</li>
+    </ul>
+
+    <h2>Print, and more</h2>
+    <ul>
+      <li><strong>Print that fits.</strong> BBO&#8217;s Print clips the right-hand column; this prints the whole card across a landscape page, from its row or its page.</li>
       <li><strong>Edit on Bridge Craftwork</strong>, or <strong>Save to Bridge Classroom</strong>. Open the card in the <a href="/card/">card editor</a> here, or in Bridge Classroom, which saves it to your account there, without a file to download and upload again.</li>
     </ul>
-
-    <h2>On your list of cards</h2>
-    <ul>
-      <li><strong>Print, Save PDF and View</strong> on every row: print or save any card, or open it in its own tab, without opening it first.</li>
-      <li><strong>Sort</strong> by Title or Partner, and <strong>hide</strong> BBO&#8217;s stock cards. Remembered.</li>
-      <li><strong>Export</strong> all your ACBL cards, and the ACBL cards partners have shared with you, in one JSON file.</li>
-      <li><strong>Import</strong> from a PDF or JSON file: a PDF this extension or the card editor made, any filled-in ACBL convention card or Bridgodex PDF, or the card editor&#8217;s &#8220;Export for BBO&#8221; file. A card that differs from one already on BBO is never replaced without asking, and the question says which copy is newer when it can tell. A card you don&#8217;t own becomes a private copy.</li>
-    </ul>
+    <p class="note" style="margin-top:10px">Print and View work on every card; the rest on ACBL cards, BBO&#8217;s usual kind.</p>
 
     <h2>Private by design</h2>
     <p>It only runs on BBO&#8217;s convention card pages, and only does anything when you click. It talks to BBO with the session BBO&#8217;s page already has and never sees your password. A card goes to the card editor or Bridge Classroom only when you click that button. No analytics, no tracking, no accounts.</p>
@@ -103,24 +109,24 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
   <div class="gallery">
     <figure>
       <a class="shot" href="screenshots/bbo-cc-1-card-list.png"><img src="screenshots/bbo-cc-1-card-list.png" width="1280" height="800" alt="BBO's Convention cards list with Import from PDF or JSON and Export my cards as JSON beside New ACBL Convention Card, Hide on Stock Cards, and Print, Save PDF and View icons on each row"></a>
-      <figcaption>Your list of cards: import and export, Hide for BBO&#8217;s stock cards, and Print, Save PDF and View on every row.</figcaption>
+      <figcaption>Import and export at the top of your list; Print, Save PDF and View on every row; Hide for BBO&#8217;s stock cards.</figcaption>
     </figure>
     <div class="thumbs">
     <figure>
+      <a class="shot" href="screenshots/bbo-cc-5-import.png"><img src="screenshots/bbo-cc-5-import.png" width="1280" height="800" loading="lazy" alt="The import question for a card that differs from the one on BBO: keep the card on BBO, use the file's copy, or keep both"></a>
+      <figcaption>Import: a card is never replaced without asking.</figcaption>
+    </figure>
+    <figure>
+      <a class="shot" href="screenshots/bbo-cc-4-acbl-pdf.png"><img src="screenshots/bbo-cc-4-acbl-pdf.png" width="1280" height="800" loading="lazy" alt="The card filled in on the ACBL Classic convention card PDF, with the entries in green"></a>
+      <figcaption>Save PDF: the card as an ACBL Classic PDF.</figcaption>
+    </figure>
+    <figure>
       <a class="shot" href="screenshots/bbo-cc-2-card-page.png"><img src="screenshots/bbo-cc-2-card-page.png" width="1280" height="800" loading="lazy" alt="A convention card open full size in its own tab, with the extension's toolbar at top right and the Export PDF dialog open: ACBL Classic or ACBL New, a second page, green or black, fillable"></a>
-      <figcaption>A card at full size in its own tab, with the Export PDF choices.</figcaption>
+      <figcaption>View: the card full size in its own tab, with the PDF choices.</figcaption>
     </figure>
     <figure>
       <a class="shot" href="screenshots/bbo-cc-3-print.png"><img src="screenshots/bbo-cc-3-print.png" width="1280" height="800" loading="lazy" alt="The whole convention card printed on one landscape page"></a>
       <figcaption>Print: the whole card on one landscape page.</figcaption>
-    </figure>
-    <figure>
-      <a class="shot" href="screenshots/bbo-cc-4-acbl-pdf.png"><img src="screenshots/bbo-cc-4-acbl-pdf.png" width="1280" height="800" loading="lazy" alt="The card filled in on the ACBL Classic convention card PDF, with the entries in green"></a>
-      <figcaption>The card as an ACBL Classic PDF.</figcaption>
-    </figure>
-    <figure>
-      <a class="shot" href="screenshots/bbo-cc-5-import.png"><img src="screenshots/bbo-cc-5-import.png" width="1280" height="800" loading="lazy" alt="The import question for a card that differs from the one on BBO: keep the card on BBO, use the file's copy, or keep both"></a>
-      <figcaption>An import never replaces a card without asking.</figcaption>
     </figure>
     </div>
   </div>
