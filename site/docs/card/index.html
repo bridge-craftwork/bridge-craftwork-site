@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Convention card &#183; Bridge Craftwork docs</title>
 <link rel="canonical" href="https://bridge-craftwork.com/docs/card/">
-<meta name="description" content="How to use the convention card editor: build a card, import BBO, Bridgodex and BBA cards, print the ACBL card, and keep your cards. Plus the card reference and window.card for programs.">
+<meta name="description" content="How to use the convention card editor: build a card, import BBO, Bridgodex, BridgeWinners and BBA cards, print the ACBL card, and keep your cards. Plus the card reference and window.card for programs.">
 <link rel="alternate" type="text/plain" href="/card/reference.txt" title="Card reference (plain text)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
@@ -60,7 +60,7 @@ th{font-weight:600;color:var(--color-text-secondary)}
 
 <h1>Convention card</h1>
 <p class="lede">Build and edit your partnership&#8217;s convention card in the browser. Import a card from
-BBO, Bridgodex or BBA, then print it on the ACBL card. You don&#8217;t need an account, and your cards
+BBO, Bridgodex, BridgeWinners or BBA, then print it on the ACBL card. You don&#8217;t need an account, and your cards
 stay on your own computer.</p>
 <div class="actions">
   <a class="btn btn-main" href="/card/">Open the editor</a>
@@ -89,8 +89,7 @@ nothing is uploaded. That also means:</p>
   <li>Another browser, or another computer, won&#8217;t see them.</li>
   <li>Clearing your browser&#8217;s data (history, cookies and site data) deletes them.</li>
 </ul>
-<p class="note">To keep a copy, use <strong>Export Content</strong> &#8594; <strong>Bridge Classroom
-JSON</strong> and save the file somewhere safe. <strong>Import</strong> reads it back exactly.</p>
+<p class="note">To keep a copy, use <strong>Export&#8230;</strong> &#8594; <strong>This editor&#8217;s file (JSON)</strong> and save the file somewhere safe. <strong>Import</strong> reads it back exactly.</p>
 <p>To keep a card with an account, click <strong>Save to Bridge Classroom</strong>. It opens
 <a href="https://bridge-classroom.com">Bridge Classroom</a> with your card, and Bridge Classroom saves
 it there once you sign in.</p>
@@ -99,10 +98,11 @@ it there once you sign in.</p>
 <p>Click <strong>Import</strong> and choose the file. The editor works out what kind of file it is.</p>
 <table>
   <tr><th>Where it came from</th><th>The file</th></tr>
-  <tr><td>This editor, or Bridge Classroom</td><td>The <code>.json</code> from Export Content</td></tr>
+  <tr><td>This editor, or Bridge Classroom</td><td>The <code>.json</code> from Export&#8230;</td></tr>
   <tr><td>A PDF this editor printed</td><td>The <code>.pdf</code>. The card is stored inside the PDF, so it comes back complete.</td></tr>
   <tr><td>BBO</td><td>The convention card&#8217;s JSON export</td></tr>
   <tr><td><a href="https://bridgodex.com/">Bridgodex</a></td><td>The card&#8217;s JSON export</td></tr>
+  <tr><td><a href="https://bridgewinners.com/">BridgeWinners</a></td><td>The card&#8217;s Swan export</td></tr>
   <tr><td>BBA (Bridge Bidding Analyser)</td><td>The <code>.bbsa</code> convention file</td></tr>
 </table>
 <p>If you already have a card with the same name, the editor asks whether to replace it or keep
@@ -113,9 +113,12 @@ both.</p>
   <li><strong>Export PDF</strong>: the <strong>ACBL Classic</strong> card most clubs use, or the redesigned
     <strong>ACBL New</strong> card, filled in and ready to print. The PDF also stores your card, so you
     can import it again later.</li>
-  <li><strong>Export Content</strong>: the editor&#8217;s own <strong>JSON</strong> (your backup), or a BBA
-    <strong><code>.bbsa</code></strong> file to load into Bridge Bidding Analyser. A <code>.bbsa</code> you
-    imported exports with its settings intact, including ones the card has no box for.</li>
+  <li><strong>Export&#8230;</strong>: the card for another app. The editor&#8217;s own <strong>JSON</strong> (your
+    backup); <strong>BBO</strong>, a <code>.BBO.json</code> file the
+    <a href="/bbo-cc/">Better BBO Convention Card</a> extension imports into BBO;
+    <a href="https://bridgodex.com/">Bridgodex</a>; <a href="https://bridgewinners.com/">BridgeWinners</a>,
+    its Swan file; or a BBA <strong><code>.bbsa</code></strong> file to load into Bridge Bidding Analyser. A
+    <code>.bbsa</code> you imported exports with its settings intact, including ones the card has no box for.</li>
 </ul>
 
 <h2>Sending a card by link</h2>
