@@ -156,6 +156,12 @@
 .rb-arrow{color:#b0b5bd}
 .rb-code{background:var(--accent-soft);color:var(--accent-strong);border-radius:2px;padding:2px 5px;font-size:7.5px;letter-spacing:0.02em}
 
+/* bridge-gallery — one hand drawn twice, by the Vue and the plain-JS components */
+.thumb-gal{background:#F4F5F7;padding:10px;display:flex;gap:8px;align-items:stretch}
+.gal-pane{flex:1;background:#fff;border:0.5px solid #dcdee3;border-radius:2px;padding:5px 7px;display:flex;flex-direction:column;gap:3px;font-size:9px;color:#222}
+.gal-head{font-size:7px;color:#8a8f98;letter-spacing:0.06em;border-bottom:0.5px solid #e6e8ec;padding-bottom:2px;display:flex;justify-content:space-between}
+.gal-ok{color:#1E8449}
+
 .footer{text-align:center;margin:40px auto 0;padding-top:24px;border-top:0.5px solid var(--color-border-tertiary);max-width:1100px}
 .footer-links{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:12px;flex-wrap:wrap}
 .footer-link{font-size:14px;color:var(--color-text-secondary);text-decoration:none}
@@ -506,6 +512,24 @@
         <div class="tile-tags"><span class="tag tag-gray">No web UI</span><span class="tag tag-amber">No release yet</span></div>
         <div class="tile-actions">
           <a class="tbtn tbtn-ghost" target="_blank" rel="noopener" href="https://github.com/bridge-craftwork/bridge-rulebot">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="thumb thumb-gal mono">
+        <div class="gal-pane"><div class="gal-head"><span>VUE</span><span class="gal-ok">&#10003; match</span></div>
+          <div>&#9824; A K 7 5</div><div class="red">&#9829; Q J 3</div><div class="red">&#9830; K 8 2</div><div>&#9827; A 9 4</div></div>
+        <div class="gal-pane"><div class="gal-head"><span>PLAIN JS</span><span class="gal-ok">&#10003; match</span></div>
+          <div>&#9824; A K 7 5</div><div class="red">&#9829; Q J 3</div><div class="red">&#9830; K 8 2</div><div>&#9827; A 9 4</div></div>
+      </div>
+      <div class="tile-body">
+        <div class="tile-name">bridge-gallery</div>
+        <div class="tile-desc">Bridge table components &#8212; table, hands, auction, bidding box, polls &#8212; in Vue and plain JavaScript over one shared core, with a live gallery of every scene.</div>
+        <div class="tile-tags"><span class="tag tag-gray">Vue + plain JS</span><span class="tag tag-amber">No release yet</span></div>
+        <div class="tile-actions">
+          <a class="tbtn tbtn-try" target="_blank" rel="noopener" href="https://bridge-craftwork.github.io/bridge-gallery/">Open the gallery</a>
+          <a class="tbtn tbtn-ghost" target="_blank" rel="noopener" href="https://github.com/bridge-craftwork/bridge-gallery">Source</a>
         </div>
       </div>
     </article>
