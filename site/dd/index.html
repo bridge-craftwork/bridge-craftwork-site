@@ -71,7 +71,7 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
 
     <div class="install">
       <div class="install-label">Install for your browser</div>
-      <a class="install-btn off" id="installBtn" aria-disabled="true"><span id="installText">Coming soon</span><span class="install-sub" id="installSub">Chrome, Edge, Firefox and Safari on Mac</span></a>
+      <a class="install-btn off" id="installBtn" aria-disabled="true"><span id="installText">Coming soon</span><span class="install-sub" id="installSub">Chrome, Edge, Firefox, and Safari on Mac, iPhone and iPad</span></a>
       <div class="others" id="others" hidden></div>
     </div>
 
@@ -104,13 +104,15 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
 /* The install button, for the browser in front of it. Fill in each url as that
    store publishes the listing: until then the browser reads "Coming soon", and
    is left out of the "Also available for" row. No JavaScript leaves the
-   "Coming soon" wording in the markup, which names all four. */
+   "Coming soon" wording in the markup, which names all four. Safari on Mac,
+   iPhone and iPad share one App Store listing. */
 (function () {
   var STORES = {
     chrome:  { name: 'Chrome',  store: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/bridge-craftwork-dd/afaopnjobibdnpfaplcfemliaoejpjgl' },
     edge:    { name: 'Edge',    store: 'Edge Add-ons',     url: 'https://microsoftedge.microsoft.com/addons/detail/oehjjelleedfafdeffbcmnigmolhemem' },
     firefox: { name: 'Firefox', store: 'Firefox Add-ons',  url: 'https://addons.mozilla.org/en-US/firefox/addon/bridge-craftwork-dd/' },
-    safari:  { name: 'Safari',  store: 'Mac App Store',    url: 'https://apps.apple.com/app/bridge-craftwork-dd/id6838192935' }
+    safari:  { name: 'Safari',  store: 'Mac App Store',    url: 'https://apps.apple.com/app/bridge-craftwork-dd/id6838192935' },
+    ios:     { name: 'Safari',  store: 'App Store',        url: 'https://apps.apple.com/app/bridge-craftwork-dd/id6838192935' }
   }
 
   var ua = navigator.userAgent
@@ -120,18 +122,21 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
   var others = document.getElementById('others')
 
   /* The same test as the home page's: an iPad in desktop mode reports
-     "Macintosh", and only maxTouchPoints tells it from a Mac. */
-  var mobile = /iPhone|iPod|iPad|Android/i.test(ua) ||
-               (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
-               (navigator.userAgentData && navigator.userAgentData.mobile === true)
+     "Macintosh", and only maxTouchPoints tells it from a Mac. DD runs in Safari
+     on iPhone and iPad (from 1.1.2), so they get the App Store; other phones
+     and tablets are not supported yet. */
+  var ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  var mobile = !ios && (/Android/i.test(ua) ||
+               (navigator.userAgentData && navigator.userAgentData.mobile === true))
 
   if (mobile) {
-    text.textContent = 'Desktop browsers only'
-    sub.textContent = 'Chrome, Edge, Firefox and Safari on Mac'
+    text.textContent = 'Not on this device yet'
+    sub.textContent = 'Desktop browsers, and Safari on iPhone and iPad'
     return
   }
 
-  var detected = ua.indexOf('Edg/') >= 0 ? 'edge'
+  var detected = ios ? 'ios'
+               : ua.indexOf('Edg/') >= 0 ? 'edge'
                : ua.indexOf('Firefox/') >= 0 ? 'firefox'
                : ua.indexOf('Chrome/') >= 0 ? 'chrome'
                : ua.indexOf('Safari/') >= 0 ? 'safari' : null
@@ -151,7 +156,9 @@ figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-
     }
   }
 
-  var rest = Object.keys(STORES).filter(function (k) { return k !== detected && STORES[k].url })
+  var rest = Object.keys(STORES).filter(function (k) {
+    return k !== detected && k !== 'ios' && !(detected === 'ios' && k === 'safari') && STORES[k].url
+  })
   if (rest.length) {
     if (!current) text.textContent = 'Choose your browser below'
     others.textContent = current && current.url ? 'Also available for: ' : 'Available for: '
